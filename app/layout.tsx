@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: '/icon-light-32x32.png',
+        url: '/vercel/share/v0-project/public/favicon.ico.ico',
         media: '(prefers-color-scheme: light)',
       },
       {
