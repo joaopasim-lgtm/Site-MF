@@ -1,0 +1,20 @@
+import { GalleryPage } from "@/components/gallery-page"
+
+const images = [
+  { src: "/images/formatura.png", alt: "Festa de formatura" },
+  { src: "/images/galeria/formatura-1.png", alt: "Salão de formatura decorado" },
+  { src: "/images/galeria/formatura-2.png", alt: "Mesa de convidados" },
+  { src: "/images/galeria/formatura-3.png", alt: "Pista de dança" },
+  { src: "/images/galeria/formatura-4.png", alt: "Detalhes da decoração" },
+]
+
+export default function FormaturasPage() {
+  return (
+    <GalleryPage
+      title="Formaturas"
+      subtitle="Galeria de Fotos"
+      description="Confira nossos eventos de formatura. Organizamos bailes e cerimônias memoráveis para celebrar suas conquistas acadêmicas com toda a grandiosidade que você merece."
+      images={images}
+    />
+  )
+}
