@@ -103,7 +103,12 @@ export function ContactSection() {
                   </div>
                   <div>
                     <p className="font-medium text-foreground">E-mail</p>
-                    <p className="text-muted-foreground text-sm">Marciafestascruzeirodosul@hotmail.com</p>
+                    <a
+                      href="mailto:marciafestascruzeirodosul@hotmail.com"
+                      className="text-muted-foreground text-sm hover:text-primary transition-colors"
+                    >
+                      Marciafestascruzeirodosul@hotmail.com
+                    </a>
                   </div>
                 </div>
 
