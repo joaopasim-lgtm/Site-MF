@@ -14,13 +14,30 @@ export function ContactSection() {
     eventType: "",
     message: "",
   })
+  const [isSending, setIsSending] = useState(false)
+  const [status, setStatus] = useState<{ type: "success" | "error"; message: string } | null>(null)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission
-    console.log("Form submitted:", formData)
-    alert("Mensagem enviada com sucesso! Entraremos em contato em breve.")
-    setFormData({ name: "", email: "", phone: "", eventType: "", message: "" })
+    setIsSending(true)
+    setStatus(null)
+
+    try {
+      const response = await fetch("/api/orcamento", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error)
+
+      setStatus({ type: "success", message: "Mensagem enviada com sucesso! Entraremos em contato em breve." })
+      setFormData({ name: "", email: "", phone: "", eventType: "", message: "" })
+    } catch (error) {
+      setStatus({ type: "error", message: error instanceof Error ? error.message : "Não foi possível enviar sua mensagem agora." })
+    } finally {
+      setIsSending(false)
+    }
   }
 
   return (
@@ -224,9 +241,14 @@ export function ContactSection() {
                 />
               </div>
 
-              <Button type="submit" size="lg" className="w-full">
+              {status && (
+                <p className={`mb-4 text-sm ${status.type === "success" ? "text-green-600" : "text-destructive"}`} role="status">
+                  {status.message}
+                </p>
+              )}
+              <Button type="submit" size="lg" className="w-full" disabled={isSending}>
                 <Send className="w-4 h-4 mr-2" />
-                Enviar Mensagem
+                {isSending ? "Enviando..." : "Enviar Mensagem"}
               </Button>
             </form>
           </div>
