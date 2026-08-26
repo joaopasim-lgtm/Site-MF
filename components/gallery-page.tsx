@@ -99,7 +99,7 @@ export function GalleryPage({ title, subtitle, description, images }: GalleryPag
                 Solicitar Orçamento
               </Link>
             </Button>
-            <Button size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10" asChild>
+            <Button size="lg" variant="outline" className="border-primary-foreground/30 hover:bg-primary-foreground/10 bg-[var(--card)] text-[lab(7.11571_4.89476_4.55772)]" asChild>
               <a href="https://wa.me/5544998370370" target="_blank" rel="noopener noreferrer">
                 WhatsApp
               </a>
