@@ -9,7 +9,6 @@ const navLinks = [
   { name: "Início", href: "#" },
   { name: "Catálogo", href: "#catalogo" },
   { name: "Sobre", href: "#sobre" },
-  { name: "Depoimentos", href: "#depoimentos" },
   { name: "Contato", href: "#contato" },
 ]
 
