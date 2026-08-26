@@ -1,7 +1,7 @@
 import { GalleryPage } from "@/components/gallery-page"
 
 const images = [
-  { src: "/images/formatura.png", alt: "Festa de formatura" },
+  { src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%2020-xnaQ03ma9foPYAEet9h1BrfWso4hHb.jpeg", alt: "Capa de formatura com decoração azul e dourada" },
   { src: "/images/galeria/formatura-1.png", alt: "Salão de formatura decorado" },
   { src: "/images/galeria/formatura-2.png", alt: "Mesa de convidados" },
   { src: "/images/galeria/formatura-3.png", alt: "Pista de dança" },

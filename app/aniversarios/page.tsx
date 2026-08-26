@@ -1,7 +1,7 @@
 import { GalleryPage } from "@/components/gallery-page"
 
 const images = [
-  { src: "/images/aniversario.png", alt: "Festa de aniversário elegante" },
+  { src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20I%2010.22.49-JQ5qA57bnyiPajXUyno4RQC24WOBQE.jpeg", alt: "Capa de aniversário com decoração rosa e mesa de doces" },
   { src: "/images/galeria/aniversario-1.png", alt: "Decoração sofisticada" },
   { src: "/images/galeria/aniversario-2.png", alt: "Mesa de bolo decorada" },
   { src: "/images/galeria/aniversario-3.png", alt: "Ambiente decorado" },

@@ -1,7 +1,7 @@
 import { GalleryPage } from "@/components/gallery-page"
 
 const images = [
-  { src: "/images/casamento.png", alt: "Decoração de casamento" },
+  { src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-08-Kxf94oQPdwqGzzqKdBeBW40oLwUHal.jpeg", alt: "Capa de casamento com cerimônia decorada em branco e verde" },
   { src: "/images/galeria/casamento-1.png", alt: "Mesa de recepção elegante" },
   { src: "/images/galeria/casamento-2.png", alt: "Arco de cerimônia decorado" },
   { src: "/images/galeria/casamento-3.png", alt: "Mesa do bolo de casamento" },

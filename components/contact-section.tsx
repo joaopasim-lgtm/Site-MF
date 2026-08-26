@@ -14,13 +14,28 @@ export function ContactSection() {
     eventType: "",
     message: "",
   })
+  const [isSending, setIsSending] = useState(false)
+  const [status, setStatus] = useState<{ type: "success" | "error"; message: string } | null>(null)
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission
-    console.log("Form submitted:", formData)
-    alert("Mensagem enviada com sucesso! Entraremos em contato em breve.")
-    setFormData({ name: "", email: "", phone: "", eventType: "", message: "" })
+    setIsSending(true)
+    setStatus(null)
+
+    const subject = `Solicitação de orçamento - ${formData.name}`
+    const body = [
+      `Nome: ${formData.name}`,
+      `E-mail: ${formData.email}`,
+      `Telefone: ${formData.phone}`,
+      `Tipo de evento: ${formData.eventType}`,
+      "",
+      "Mensagem:",
+      formData.message,
+    ].join("\\n")
+
+    window.location.href = `mailto:marciafestascruzeirodosul@hotmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    setStatus({ type: "success", message: "Seu aplicativo de e-mail foi aberto com as informações do orçamento." })
+    setIsSending(false)
   }
 
   return (
@@ -51,10 +66,15 @@ export function ContactSection() {
                   </div>
                   <div>
                     <p className="font-medium text-foreground">Endereço</p>
-                    <p className="text-muted-foreground text-sm">
+                    <a
+                      href="https://maps.app.goo.gl/SfWujGpHitSBiddJ8"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground text-sm hover:text-primary transition-colors"
+                    >
                       Rua Alipio Gomes de Azevedo, 413<br />
                       Cruzeiro do Sul-PR
-                    </p>
+                    </a>
                   </div>
                 </div>
 
@@ -81,7 +101,12 @@ export function ContactSection() {
                   </div>
                   <div>
                     <p className="font-medium text-foreground">E-mail</p>
-                    <p className="text-muted-foreground text-sm">Marciafestascruzeirodosul@hotmail.com</p>
+                    <a
+                      href="mailto:marciafestascruzeirodosul@hotmail.com"
+                      className="text-muted-foreground text-sm hover:text-primary transition-colors"
+                    >
+                      Marciafestascruzeirodosul@hotmail.com
+                    </a>
                   </div>
                 </div>
 
@@ -224,9 +249,14 @@ export function ContactSection() {
                 />
               </div>
 
-              <Button type="submit" size="lg" className="w-full">
+              {status && (
+                <p className={`mb-4 text-sm ${status.type === "success" ? "text-green-600" : "text-destructive"}`} role="status">
+                  {status.message}
+                </p>
+              )}
+              <Button type="submit" size="lg" className="w-full" disabled={isSending}>
                 <Send className="w-4 h-4 mr-2" />
-                Enviar Mensagem
+                {isSending ? "Enviando..." : "Enviar Mensagem"}
               </Button>
             </form>
           </div>
