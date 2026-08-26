@@ -1,7 +1,7 @@
 import { GalleryPage } from "@/components/gallery-page"
 
 const images = [
-  { src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%2020-xnaQ03ma9foPYAEet9h1BrfWso4hHb.jpeg", alt: "Capa de aniversário com decoração rosa e mesa de doces" },
+  { src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-08.jpeg", alt: "Capa de aniversário com decoração rosa e mesa de doces" },
   { src: "/images/galeria/aniversario-1.png", alt: "Decoração sofisticada" },
   { src: "/images/galeria/aniversario-2.png", alt: "Mesa de bolo decorada" },
   { src: "/images/galeria/aniversario-3.png", alt: "Ambiente decorado" },
