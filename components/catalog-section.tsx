@@ -29,7 +29,7 @@ const categories = [
     id: "casamento",
     title: "Casamentos",
     description: "O dia mais especial merece uma celebração perfeita. Cuidamos de cada detalhe para tornar seu casamento inesquecível.",
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-08-26%20at%2010.22.48-7pVFeFDMIwC3t2d7aGhyT8MtI8oqGI.jpeg",
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-08-ZxeUqI4TDrZ9RG9Y1NEUX3GJUnDzfm.jpeg",
     icon: Heart,
     href: "/casamentos",
     features: ["Cerimônia completa", "Recepção elegante", "Decoração floral", "Cerimonial"],
