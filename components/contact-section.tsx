@@ -17,27 +17,25 @@ export function ContactSection() {
   const [isSending, setIsSending] = useState(false)
   const [status, setStatus] = useState<{ type: "success" | "error"; message: string } | null>(null)
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     setIsSending(true)
     setStatus(null)
 
-    try {
-      const response = await fetch("/api/orcamento", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      })
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.error)
+    const subject = `Solicitação de orçamento - ${formData.name}`
+    const body = [
+      `Nome: ${formData.name}`,
+      `E-mail: ${formData.email}`,
+      `Telefone: ${formData.phone}`,
+      `Tipo de evento: ${formData.eventType}`,
+      "",
+      "Mensagem:",
+      formData.message,
+    ].join("\\n")
 
-      setStatus({ type: "success", message: "Mensagem enviada com sucesso! Entraremos em contato em breve." })
-      setFormData({ name: "", email: "", phone: "", eventType: "", message: "" })
-    } catch (error) {
-      setStatus({ type: "error", message: error instanceof Error ? error.message : "Não foi possível enviar sua mensagem agora." })
-    } finally {
-      setIsSending(false)
-    }
+    window.location.href = `mailto:marciafestascruzeirodosul@hotmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    setStatus({ type: "success", message: "Seu aplicativo de e-mail foi aberto com as informações do orçamento." })
+    setIsSending(false)
   }
 
   return (
