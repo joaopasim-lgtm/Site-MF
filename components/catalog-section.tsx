@@ -20,7 +20,7 @@ const categories = [
     id: "aniversario",
     title: "Aniversários",
     description: "Celebre mais um ano de vida com estilo e elegância. Criamos ambientes sofisticados para todas as idades.",
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-08.jpeg",
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20I%2010.22.49-Jh6DHhbDnAU4Ws391jdFKFHVCmwZ5z.jpeg",
     icon: Cake,
     href: "/aniversarios",
     features: ["Decoração personalizada", "Buffet completo", "DJ e som", "Iluminação especial"],
