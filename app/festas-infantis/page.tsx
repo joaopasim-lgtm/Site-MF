@@ -2,8 +2,8 @@ import { GalleryPage } from "@/components/gallery-page"
 
 const images = [
   {
-    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_20190127_152020300-NN3zIfbZ3XFx6Yg9SfCnZcRIFrMLXL.jpg",
-    alt: "Mesa de festa infantil com decoração de ursinhos em azul e dourado",
+    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20I%2010.22.49-VcrT9KY6YsIw1Bi9RyaudYYCp07dw1.jpeg",
+    alt: "Capa de festas infantis com decoração rosa e personagem infantil",
   },
   {
     src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_20190216_133639220-eQTyIceafGuB3SWIhAKl00nj80Ixxa.jpg",
