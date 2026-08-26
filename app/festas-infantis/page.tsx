@@ -2,7 +2,7 @@ import { GalleryPage } from "@/components/gallery-page"
 
 const images = [
   {
-    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20I%2010.22.49-VcrT9KY6YsIw1Bi9RyaudYYCp07dw1.jpeg",
+    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-08-26%20at%2010.22.48-HJymr0dvRst76OnP8LwrE4VdCcvMpT.jpeg",
     alt: "Capa de festas infantis com decoração rosa e personagem infantil",
   },
   {
