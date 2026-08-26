@@ -11,7 +11,7 @@ const categories = [
     id: "infantil",
     title: "Festas Infantis",
     description: "Magia e diversão para os pequenos. Transformamos a imaginação em realidade com decorações temáticas, brincadeiras e muito mais.",
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20I%2010.22.49-VcrT9KY6YsIw1Bi9RyaudYYCp07dw1.jpeg",
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-08-26%20at%2010.22.48-GhJCUzkFdVWBhObrYLKUx9r4Zq05L4.jpeg",
     icon: Sparkles,
     href: "/festas-infantis",
     features: ["Decoração temática", "Animação", "Mesa de doces", "Lembrancinhas"],
