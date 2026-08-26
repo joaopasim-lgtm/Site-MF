@@ -68,10 +68,15 @@ export function ContactSection() {
                   </div>
                   <div>
                     <p className="font-medium text-foreground">Endereço</p>
-                    <p className="text-muted-foreground text-sm">
+                    <a
+                      href="https://maps.app.goo.gl/SfWujGpHitSBiddJ8"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground text-sm hover:text-primary transition-colors"
+                    >
                       Rua Alipio Gomes de Azevedo, 413<br />
                       Cruzeiro do Sul-PR
-                    </p>
+                    </a>
                   </div>
                 </div>
 
