@@ -1,94 +1,51 @@
-import { Award, Users, Calendar, Heart } from "lucide-react"
+import { Award, Calendar, Heart, MapPin } from "lucide-react"
+import { SITE_CONFIG } from "@/lib/site-config"
 
-const stats = [
-  { number: "500+", label: "Eventos Realizados", icon: Calendar },
-  { number: "15", label: "Anos de Experiência", icon: Award },
-  { number: "10k+", label: "Clientes Satisfeitos", icon: Users },
-  { number: "100%", label: "Dedicação", icon: Heart },
+const highlights = [
+  { value: "15+ anos", label: "De experiência em decorações", icon: Award },
+  { value: "500+", label: "Eventos realizados", icon: Calendar },
+  { value: "Sob medida", label: "Cada festa montada com carinho", icon: Heart },
+  { value: SITE_CONFIG.city, label: "Atendimento na região", icon: MapPin },
 ]
 
 export function AboutSection() {
   return (
-    <section id="sobre" className="py-20 lg:py-32 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Content */}
-          <div>
-            <p className="text-primary text-sm tracking-[0.2em] uppercase mb-3">Sobre Nós</p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6 text-balance">
-              Dedicados a Criar Memórias Inesquecíveis
+    <section id="sobre" className="py-16 lg:py-24 bg-background">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6 space-y-4">
+            <p className="text-sm font-medium text-primary">Sobre Nós</p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground text-balance">
+              Dedicação em cada detalhe da sua festa
             </h2>
-            <div className="space-y-4 text-muted-foreground leading-relaxed">
-              <p>
-                Há mais de 15 anos, a Marcia Festas transforma sonhos em realidade. 
-                Nascemos da paixão por criar momentos especiais e da vontade de 
-                proporcionar experiências únicas para nossos clientes.
-              </p>
-              <p>
-                Nossa equipe é formada por profissionais experientes e criativos, 
-                comprometidos em entregar eventos que superam expectativas. Cada 
-                detalhe é cuidadosamente planejado para garantir que seu momento 
-                seja perfeito.
-              </p>
-              <p>
-                Do primeiro contato até o último convidado ir embora, estamos ao 
-                seu lado para garantir uma celebração memorável.
-              </p>
-            </div>
+            <p className="text-muted-foreground text-base leading-relaxed">
+              Há mais de 15 anos em {SITE_CONFIG.city}, a {SITE_CONFIG.brandName} ajuda famílias a
+              celebrar momentos especiais com decorações criativas, organizadas e feitas com cuidado.
+            </p>
+            <p className="text-muted-foreground text-base leading-relaxed">
+              Do primeiro atendimento até a montagem final, acompanhamos tudo de perto para que você
+              possa aproveitar sua festa com tranquilidade.
+            </p>
           </div>
 
-          {/* Stats Grid */}
-          <div className="grid grid-cols-2 gap-6">
-            {stats.map((stat, index) => {
-              const Icon = stat.icon
+          <div className="lg:col-span-6 grid grid-cols-2 gap-4">
+            {highlights.map((item) => {
+              const Icon = item.icon
               return (
                 <div
-                  key={index}
-                  className="bg-secondary rounded-2xl p-6 lg:p-8 text-center group hover:bg-primary transition-colors duration-300"
+                  key={item.value}
+                  className="bg-card rounded-xl p-5 sm:p-6 border border-border"
                 >
-                  <Icon className="w-8 h-8 mx-auto mb-4 text-primary group-hover:text-primary-foreground transition-colors" />
-                  <div className="text-3xl lg:text-4xl font-bold text-foreground group-hover:text-primary-foreground transition-colors mb-1">
-                    {stat.number}
+                  <Icon className="w-5 h-5 text-primary mb-3" aria-hidden="true" />
+                  <div className="font-serif text-xl sm:text-2xl font-bold text-foreground mb-1">
+                    {item.value}
                   </div>
-                  <div className="text-sm text-muted-foreground group-hover:text-primary-foreground/80 transition-colors">
-                    {stat.label}
-                  </div>
+                  <p className="text-sm text-muted-foreground leading-snug">
+                    {item.label}
+                  </p>
                 </div>
               )
             })}
-          </div>
-        </div>
-
-        {/* Values */}
-        <div className="mt-20 pt-20 border-t border-border">
-          <div className="text-center mb-12">
-            <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
-              Nossos Valores
-            </h3>
-          </div>
-          <div className="grid sm:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Excelência",
-                description: "Buscamos a perfeição em cada detalhe, garantindo eventos que superam expectativas.",
-              },
-              {
-                title: "Criatividade",
-                description: "Inovamos constantemente para criar experiências únicas e personalizadas.",
-              },
-              {
-                title: "Compromisso",
-                description: "Dedicação total ao seu evento, do planejamento à execução impecável.",
-              },
-            ].map((value, index) => (
-              <div key={index} className="text-center">
-                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <div className="w-3 h-3 bg-primary rounded-full" />
-                </div>
-                <h4 className="text-lg font-semibold text-foreground mb-2">{value.title}</h4>
-                <p className="text-muted-foreground text-sm">{value.description}</p>
-              </div>
-            ))}
           </div>
         </div>
       </div>

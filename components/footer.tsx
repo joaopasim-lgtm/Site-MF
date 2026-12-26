@@ -1,146 +1,157 @@
-import Link from "next/link"
 import Image from "next/image"
-import { Instagram, Facebook, Mail, Phone } from "lucide-react"
-
-const footerLinks = {
-  servicos: [
-    { name: "Festas Infantis", href: "#catalogo" },
-    { name: "Aniversários", href: "#catalogo" },
-    { name: "Casamentos", href: "#catalogo" },
-    { name: "Formaturas", href: "#catalogo" },
-  ],
-  empresa: [
-    { name: "Sobre Nós", href: "#sobre" },
-    { name: "Contato", href: "#contato" },
-  ],
-}
+import Link from "next/link"
+import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react"
+import { WhatsAppIcon } from "@/components/icons/whatsapp-icon"
+import { GALLERY_FOLDERS } from "@/lib/galleries"
+import { SITE_CONFIG } from "@/lib/site-config"
 
 export function Footer() {
   return (
-    <footer className="bg-foreground text-background py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-          {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Link href="#" className="text-2xl font-bold mb-4 block">
-              Marcia Festas
+    <footer className="bg-foreground text-background py-14">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+          {/* Marca */}
+          <div className="sm:col-span-2 lg:col-span-4 space-y-4">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <Image
+                src="/logo-marcia-festas.png"
+                alt=""
+                width={36}
+                height={36}
+                className="w-9 h-9 rounded-full object-cover"
+              />
+              <span className="font-serif text-xl font-bold text-background">
+                {SITE_CONFIG.brandName}
+              </span>
             </Link>
-            <p className="text-background/70 text-sm leading-relaxed mb-6">
-              Transformamos sonhos em celebrações inesquecíveis há mais de 15 anos. 
-              Cada evento é único, assim como você.
+            <p className="text-background/75 text-sm leading-relaxed max-w-xs">
+              Decoração de festas e eventos em {SITE_CONFIG.city} há mais de 15 anos.
             </p>
-            <div className="flex gap-3">
+            <div className="flex gap-2.5">
               <a
-                href="https://www.instagram.com/marcia.festas.decor/"
+                href={SITE_CONFIG.whatsappShortUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 bg-background/10 rounded-full flex items-center justify-center hover:bg-background/20 transition-colors"
-                aria-label="Instagram"
+                className="size-10 bg-background/10 rounded-lg flex items-center justify-center text-background hover:bg-background/20 transition-colors"
+                aria-label="WhatsApp da Marcia Festas"
               >
-                <Instagram className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4" />
               </a>
               <a
-                href="https://www.facebook.com/marciafestascruzeirodosul"
+                href={SITE_CONFIG.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 bg-background/10 rounded-full flex items-center justify-center hover:bg-background/20 transition-colors"
-                aria-label="Facebook"
+                className="size-10 bg-background/10 rounded-lg flex items-center justify-center text-background hover:bg-background/20 transition-colors"
+                aria-label="Instagram da Marcia Festas"
               >
-                <Facebook className="w-4 h-4" />
+                <Instagram className="w-4 h-4" aria-hidden="true" />
               </a>
               <a
-                href="https://wa.me/message/PMRDDJUDGBXTJ1"
+                href={SITE_CONFIG.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 bg-background/10 rounded-full flex items-center justify-center hover:bg-background/20 transition-colors overflow-hidden"
-                aria-label="WhatsApp"
+                className="size-10 bg-background/10 rounded-lg flex items-center justify-center text-background hover:bg-background/20 transition-colors"
+                aria-label="Facebook da Marcia Festas"
               >
-                <Image 
-                  src="/images/whatsapp-icon.png" 
-                  alt="WhatsApp" 
-                  width={20} 
-                  height={20}
-                  className="w-5 h-5"
-                />
+                <Facebook className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          {/* Services */}
-          <div>
-            <h4 className="font-semibold mb-4">Serviços</h4>
-            <ul className="space-y-3">
-              {footerLinks.servicos.map((link) => (
-                <li key={link.name}>
+          {/* Pastas de fotos */}
+          <div className="lg:col-span-2">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-background/90 mb-4">
+              Pastas de Fotos
+            </h2>
+            <ul className="space-y-2.5">
+              {GALLERY_FOLDERS.map((folder) => (
+                <li key={folder.id}>
                   <Link
-                    href={link.href}
-                    className="text-sm text-background/70 hover:text-background transition-colors"
+                    href={folder.href}
+                    className="text-sm text-background/75 hover:text-background transition-colors"
                   >
-                    {link.name}
+                    {folder.title}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Company */}
-          <div>
-            <h4 className="font-semibold mb-4">Empresa</h4>
-            <ul className="space-y-3">
-              {footerLinks.empresa.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-background/70 hover:text-background transition-colors"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
+          {/* Navegação */}
+          <div className="lg:col-span-2">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-background/90 mb-4">
+              Navegação
+            </h2>
+            <ul className="space-y-2.5">
+              <li>
+                <Link href="/" className="text-sm text-background/75 hover:text-background transition-colors">
+                  Início
+                </Link>
+              </li>
+              <li>
+                <Link href="/#pastas" className="text-sm text-background/75 hover:text-background transition-colors">
+                  Pastas de Fotos
+                </Link>
+              </li>
+              <li>
+                <Link href="/#sobre" className="text-sm text-background/75 hover:text-background transition-colors">
+                  Sobre Nós
+                </Link>
+              </li>
+              <li>
+                <Link href="/#contato" className="text-sm text-background/75 hover:text-background transition-colors">
+                  Contato
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Contact */}
-          <div>
-            <h4 className="font-semibold mb-4">Contato</h4>
+          {/* Contato */}
+          <div className="sm:col-span-2 lg:col-span-4">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-background/90 mb-4">
+              Contato
+            </h2>
             <ul className="space-y-3">
               <li>
                 <a
-                  href="https://wa.me/message/PMRDDJUDGBXTJ1"
+                  href={SITE_CONFIG.whatsappShortUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-background/70 hover:text-background transition-colors"
+                  className="inline-flex items-center gap-2 text-sm text-background/75 hover:text-background transition-colors"
                 >
-                  <Phone className="w-4 h-4" />
-                  (44) 99837-0370
+                  <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{SITE_CONFIG.phoneDisplay}</span>
                 </a>
               </li>
               <li>
                 <a
-                  href="mailto:Marciafestascruzeirodosul@hotmail.com"
-                  className="flex items-center gap-2 text-sm text-background/70 hover:text-background transition-colors"
+                  href={SITE_CONFIG.emailHref}
+                  className="inline-flex items-start gap-2 text-sm text-background/75 hover:text-background transition-colors break-all"
                 >
-                  <Mail className="w-4 h-4" />
-                  Marciafestascruzeirodosul@hotmail.com
+                  <Mail className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{SITE_CONFIG.email}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE_CONFIG.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-start gap-2 text-sm text-background/75 hover:text-background transition-colors"
+                >
+                  <MapPin className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>
+                    {SITE_CONFIG.addressLine1}, {SITE_CONFIG.addressLine2}
+                  </span>
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="mt-12 pt-8 border-t border-background/10 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-background/50">
-            © {new Date().getFullYear()} Marcia Festas. Todos os direitos reservados.
-          </p>
-          <div className="flex gap-6 text-sm text-background/50">
-            <Link href="#" className="hover:text-background transition-colors">
-              Política de Privacidade
-            </Link>
-            <Link href="#" className="hover:text-background transition-colors">
-              Termos de Uso
-            </Link>
-          </div>
+        <div className="mt-10 pt-6 border-t border-background/15 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-background/60">
+          <p>© {new Date().getFullYear()} {SITE_CONFIG.brandName}. Todos os direitos reservados.</p>
+          <p>{SITE_CONFIG.city}</p>
         </div>
       </div>
     </footer>
