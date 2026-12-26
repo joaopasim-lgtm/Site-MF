@@ -32,10 +32,10 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-md border-b border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20 gap-4">
+        <div className="flex items-center justify-between h-16 sm:h-20 gap-3">
           <Link
             href="/"
-            className="flex items-center gap-3 rounded-lg py-1"
+            className="flex items-center gap-2.5 sm:gap-3 rounded-lg py-1 min-w-0"
             onClick={() => setIsMenuOpen(false)}
           >
             <Image
@@ -45,7 +45,7 @@ export function Header() {
               height={40}
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-border shrink-0"
             />
-            <span className="font-serif text-xl sm:text-2xl font-bold text-primary tracking-tight">
+            <span className="font-serif text-lg sm:text-2xl font-bold text-primary tracking-tight truncate">
               {SITE_CONFIG.brandName}
             </span>
           </Link>
@@ -75,20 +75,33 @@ export function Header() {
             </Button>
           </div>
 
-          <button
-            type="button"
-            className="md:hidden inline-flex items-center justify-center size-11 rounded-lg text-foreground hover:bg-secondary transition-colors"
-            onClick={() => setIsMenuOpen((prev) => !prev)}
-            aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
-            aria-expanded={isMenuOpen}
-            aria-controls="menu-mobile"
-          >
-            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          <div className="flex md:hidden items-center gap-1.5 shrink-0">
+            <Button asChild size="sm" className="h-10 px-3">
+              <a
+                href={SITE_CONFIG.whatsappShortUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Falar no WhatsApp"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                <span>WhatsApp</span>
+              </a>
+            </Button>
+            <button
+              type="button"
+              className="inline-flex items-center justify-center size-10 rounded-lg text-foreground hover:bg-secondary transition-colors cursor-pointer"
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+              aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="menu-mobile"
+            >
+              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
 
         {isMenuOpen && (
-          <div id="menu-mobile" className="md:hidden pb-5 pt-2 border-t border-border">
+          <div id="menu-mobile" className="md:hidden pb-4 pt-2 border-t border-border">
             <nav aria-label="Navegação mobile" className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <Link
@@ -100,19 +113,6 @@ export function Header() {
                   {link.name}
                 </Link>
               ))}
-              <div className="pt-3 mt-2 border-t border-border">
-                <Button asChild className="w-full">
-                  <a
-                    href={SITE_CONFIG.whatsappShortUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    <WhatsAppIcon className="w-4 h-4" />
-                    Falar no WhatsApp
-                  </a>
-                </Button>
-              </div>
             </nav>
           </div>
         )}

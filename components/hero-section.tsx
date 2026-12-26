@@ -8,15 +8,15 @@ import { SITE_CONFIG } from "@/lib/site-config"
 
 export function HeroSection() {
   return (
-    <section className="py-12 sm:py-16 lg:py-24 bg-background">
+    <section className="py-10 sm:py-14 lg:py-24 bg-background">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <p className="text-sm font-medium text-primary tracking-wide">
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+            <p className="text-xs sm:text-sm font-medium text-primary tracking-wide">
               {SITE_CONFIG.tagline} · {SITE_CONFIG.city}
             </p>
 
-            <h1 className="font-serif text-4xl sm:text-5xl font-bold text-foreground leading-[1.15] tracking-tight text-balance">
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground leading-[1.15] tracking-tight text-balance">
               Transformamos sonhos em celebrações inesquecíveis
             </h1>
 
@@ -25,14 +25,14 @@ export function HeroSection() {
               Cada detalhe preparado com carinho para o seu evento.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <Button size="lg" asChild>
+            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+              <Button size="lg" asChild className="w-full sm:w-auto">
                 <Link href="#pastas">
                   Ver Pastas de Fotos
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" asChild>
+              <Button size="lg" variant="outline" asChild className="w-full sm:w-auto">
                 <a
                   href={SITE_CONFIG.whatsappShortUrl}
                   target="_blank"
@@ -45,8 +45,9 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          {/* No celular as pastas de fotos ja aparecem logo abaixo, evitando fotos repetidas */}
+          <div className="hidden lg:block lg:col-span-6">
+            <div className="grid grid-cols-2 gap-4">
               {GALLERY_FOLDERS.map((folder, index) => (
                 <Link
                   key={folder.id}
@@ -60,7 +61,7 @@ export function HeroSection() {
                       fill
                       priority={index === 0}
                       fetchPriority={index === 0 ? "high" : undefined}
-                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      sizes="25vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>

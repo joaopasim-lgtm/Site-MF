@@ -7,11 +7,11 @@ import { SITE_CONFIG } from "@/lib/site-config"
 
 export function Footer() {
   return (
-    <footer className="bg-foreground text-background py-14">
+    <footer className="bg-foreground text-background py-10 sm:py-14">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Marca */}
-          <div className="sm:col-span-2 lg:col-span-4 space-y-4">
+          <div className="col-span-2 lg:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-3">
               <Image
                 src="/logo-marcia-festas.png"
@@ -59,8 +59,8 @@ export function Footer() {
           </div>
 
           {/* Pastas de fotos */}
-          <div className="lg:col-span-2">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-background/90 mb-4">
+          <div className="col-span-1 lg:col-span-2">
+            <h2 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-background/90 mb-3.5 sm:mb-4">
               Pastas de Fotos
             </h2>
             <ul className="space-y-2.5">
@@ -78,8 +78,8 @@ export function Footer() {
           </div>
 
           {/* Navegação */}
-          <div className="lg:col-span-2">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-background/90 mb-4">
+          <div className="col-span-1 lg:col-span-2">
+            <h2 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-background/90 mb-3.5 sm:mb-4">
               Navegação
             </h2>
             <ul className="space-y-2.5">
@@ -107,8 +107,8 @@ export function Footer() {
           </div>
 
           {/* Contato */}
-          <div className="sm:col-span-2 lg:col-span-4">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-background/90 mb-4">
+          <div className="col-span-2 lg:col-span-4">
+            <h2 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-background/90 mb-3.5 sm:mb-4">
               Contato
             </h2>
             <ul className="space-y-3">
@@ -149,7 +149,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-background/15 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-background/60">
+        <div className="mt-8 sm:mt-10 pt-6 border-t border-background/15 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-background/60">
           <p>© {new Date().getFullYear()} {SITE_CONFIG.brandName}. Todos os direitos reservados.</p>
           <p>{SITE_CONFIG.city}</p>
         </div>

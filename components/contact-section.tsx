@@ -71,14 +71,14 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contato" className="py-16 lg:py-24 bg-secondary border-t border-border">
+    <section id="contato" className="py-12 sm:py-16 lg:py-24 bg-secondary border-t border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-10 sm:mb-12">
-          <p className="text-sm font-medium text-primary mb-2">Contato</p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground mb-3 text-balance">
+        <div className="max-w-2xl mb-8 sm:mb-12">
+          <p className="text-xs sm:text-sm font-medium text-primary mb-1.5 sm:mb-2">Contato</p>
+          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-foreground mb-2 sm:mb-3 text-balance">
             Peça seu orçamento
           </h2>
-          <p className="text-muted-foreground text-base leading-relaxed">
+          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
             Fale direto pelo WhatsApp, telefone ou e-mail, ou preencha o formulário abaixo para
             enviar os detalhes da sua festa.
           </p>
