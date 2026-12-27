@@ -7,13 +7,15 @@ import { Footer } from "@/components/footer"
 
 export default function Home() {
   return (
-    <main>
+    <>
       <Header />
-      <HeroSection />
-      <CatalogSection />
-      <AboutSection />
-      <ContactSection />
+      <main id="conteudo" className="flex-1">
+        <HeroSection />
+        <CatalogSection />
+        <AboutSection />
+        <ContactSection />
+      </main>
       <Footer />
-    </main>
+    </>
   )
 }

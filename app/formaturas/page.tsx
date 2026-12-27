@@ -1,20 +1,14 @@
+import type { Metadata } from "next"
 import { GalleryPage } from "@/components/gallery-page"
+import { getGalleryFolder } from "@/lib/galleries"
 
-const images = [
-  { src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%2020-xnaQ03ma9foPYAEet9h1BrfWso4hHb.jpeg", alt: "Capa de formatura com decoração azul e dourada" },
-  { src: "/images/galeria/formatura-1.png", alt: "Salão de formatura decorado" },
-  { src: "/images/galeria/formatura-2.png", alt: "Mesa de convidados" },
-  { src: "/images/galeria/formatura-3.png", alt: "Pista de dança" },
-  { src: "/images/galeria/formatura-4.png", alt: "Detalhes da decoração" },
-]
+const folder = getGalleryFolder("formaturas")
+
+export const metadata: Metadata = {
+  title: folder.title,
+  description: folder.description,
+}
 
 export default function FormaturasPage() {
-  return (
-    <GalleryPage
-      title="Formaturas"
-      subtitle="Galeria de Fotos"
-      description="Confira nossos eventos de formatura. Organizamos bailes e cerimônias memoráveis para celebrar suas conquistas acadêmicas com toda a grandiosidade que você merece."
-      images={images}
-    />
-  )
+  return <GalleryPage folder={folder} />
 }

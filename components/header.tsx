@@ -1,82 +1,118 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { WhatsAppIcon } from "@/components/icons/whatsapp-icon"
+import { SITE_CONFIG } from "@/lib/site-config"
 
 const navLinks = [
-  { name: "Início", href: "#" },
-  { name: "Catálogo", href: "#catalogo" },
-  { name: "Sobre", href: "#sobre" },
-  { name: "Contato", href: "#contato" },
+  { name: "Início", href: "/" },
+  { name: "Pastas de Fotos", href: "/#pastas" },
+  { name: "Sobre", href: "/#sobre" },
+  { name: "Contato", href: "/#contato" },
 ]
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
+  useEffect(() => {
+    if (!isMenuOpen) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false)
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [isMenuOpen])
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
-          <Link href="#" className="text-2xl lg:text-3xl font-bold text-primary tracking-tight">
-            Marcia Festas
+    <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-md border-b border-border">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-20 gap-3">
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 sm:gap-3 rounded-lg py-1 min-w-0"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            <Image
+              src="/logo-marcia-festas.png"
+              alt=""
+              width={40}
+              height={40}
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-border shrink-0"
+            />
+            <span className="font-serif text-lg sm:text-2xl font-bold text-primary tracking-tight truncate">
+              {SITE_CONFIG.brandName}
+            </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav aria-label="Navegação principal" className="hidden md:flex items-center gap-7">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors py-2"
               >
                 {link.name}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-6">
-            <a 
-              href="https://wa.me/message/PMRDDJUDGBXTJ1"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-            >
-              <span className="hidden sm:inline">(44) 99837-0370</span>
-            </a>
-            <Button asChild>
-              <Link href="#contato">Solicitar Orçamento</Link>
+          <div className="hidden md:flex items-center">
+            <Button asChild size="sm">
+              <a
+                href={SITE_CONFIG.whatsappShortUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                WhatsApp
+              </a>
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="lg:hidden p-2"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          <div className="flex md:hidden items-center gap-1.5 shrink-0">
+            <Button asChild size="sm" className="h-10 px-3">
+              <a
+                href={SITE_CONFIG.whatsappShortUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Falar no WhatsApp"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                <span>WhatsApp</span>
+              </a>
+            </Button>
+            <button
+              type="button"
+              className="inline-flex items-center justify-center size-10 rounded-lg text-foreground hover:bg-secondary transition-colors cursor-pointer"
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+              aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="menu-mobile"
+            >
+              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="lg:hidden py-4 border-t border-border">
-            <nav className="flex flex-col gap-4">
+          <div id="menu-mobile" className="md:hidden pb-4 pt-2 border-t border-border">
+            <nav aria-label="Navegação mobile" className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                  className="text-base font-medium text-foreground hover:bg-secondary rounded-lg px-3 py-3 transition-colors"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.name}
                 </Link>
               ))}
-              <Button asChild className="mt-2">
-                <Link href="#contato">Solicitar Orçamento</Link>
-              </Button>
             </nav>
           </div>
         )}

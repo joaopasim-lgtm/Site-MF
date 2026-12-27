@@ -1,12 +1,26 @@
 "use client"
 
-import { useState } from "react"
-import Image from "next/image"
+import { useRef, useState } from "react"
+import { Clock, ExternalLink, Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { MapPin, Phone, Mail, Clock, Send, Instagram, Facebook } from "lucide-react"
+import { WhatsAppIcon } from "@/components/icons/whatsapp-icon"
+import {
+  SITE_CONFIG,
+  buildMailtoUrl,
+  buildWhatsAppMessageUrl,
+} from "@/lib/site-config"
+
+const EVENT_TYPES = [
+  { value: "Festa Infantil", label: "Festa Infantil" },
+  { value: "Aniversário", label: "Aniversário" },
+  { value: "Casamento", label: "Casamento" },
+  { value: "Formatura", label: "Formatura" },
+  { value: "Outro", label: "Outro evento" },
+] as const
 
 export function ContactSection() {
+  const formRef = useRef<HTMLFormElement>(null)
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -14,235 +28,263 @@ export function ContactSection() {
     eventType: "",
     message: "",
   })
-  const [isSending, setIsSending] = useState(false)
   const [status, setStatus] = useState<{ type: "success" | "error"; message: string } | null>(null)
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSending(true)
-    setStatus(null)
-
-    const subject = `Solicitação de orçamento - ${formData.name}`
-    const body = [
-      `Nome: ${formData.name}`,
-      `E-mail: ${formData.email}`,
-      `Telefone: ${formData.phone}`,
+  const buildFormattedMessage = () => {
+    return [
+      `Olá, ${SITE_CONFIG.brandName}! Gostaria de solicitar um orçamento.`,
+      "",
+      `Nome: ${formData.name.trim()}`,
+      `Telefone: ${formData.phone.trim()}`,
+      formData.email.trim() ? `E-mail: ${formData.email.trim()}` : null,
       `Tipo de evento: ${formData.eventType}`,
       "",
-      "Mensagem:",
-      formData.message,
-    ].join("\\n")
+      "Detalhes do evento:",
+      formData.message.trim(),
+    ]
+      .filter((line): line is string => line !== null)
+      .join("\n")
+  }
 
-    window.location.href = `mailto:marciafestascruzeirodosul@hotmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setStatus({ type: "success", message: "Seu aplicativo de e-mail foi aberto com as informações do orçamento." })
-    setIsSending(false)
+  const handleWhatsAppSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!formRef.current?.reportValidity()) return
+
+    const url = buildWhatsAppMessageUrl(buildFormattedMessage())
+    window.open(url, "_blank", "noopener,noreferrer")
+    setStatus({
+      type: "success",
+      message: "Abrimos o WhatsApp com os dados do seu orçamento prontos para envio.",
+    })
+  }
+
+  const handleEmailSubmit = () => {
+    if (!formRef.current?.reportValidity()) return
+
+    const subject = `Solicitação de orçamento - ${formData.eventType} (${formData.name.trim()})`
+    const mailtoUrl = buildMailtoUrl(subject, buildFormattedMessage())
+    window.location.href = mailtoUrl
+    setStatus({
+      type: "success",
+      message: "Seu aplicativo de e-mail foi aberto com as informações preenchidas.",
+    })
   }
 
   return (
-    <section id="contato" className="py-20 lg:py-32 bg-secondary">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <p className="text-primary text-sm tracking-[0.2em] uppercase mb-3">Contato</p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 text-balance">
-            Vamos Criar Algo Especial Juntos
+    <section id="contato" className="py-12 sm:py-16 lg:py-24 bg-secondary border-t border-border">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-8 sm:mb-12">
+          <p className="text-xs sm:text-sm font-medium text-primary mb-1.5 sm:mb-2">Contato</p>
+          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-foreground mb-2 sm:mb-3 text-balance">
+            Peça seu orçamento
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-pretty">
-            Entre em contato conosco para solicitar um orçamento ou tirar suas dúvidas. 
-            Estamos prontos para tornar seu evento inesquecível.
+          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+            Fale direto pelo WhatsApp, telefone ou e-mail, ou preencha o formulário abaixo para
+            enviar os detalhes da sua festa.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-5 gap-12">
-          {/* Contact Info */}
-          <div className="lg:col-span-2 space-y-8">
-            <div>
-              <h3 className="text-xl font-semibold text-foreground mb-6">Informações de Contato</h3>
-              
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-foreground">Endereço</p>
-                    <a
-                      href="https://maps.app.goo.gl/SfWujGpHitSBiddJ8"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground text-sm hover:text-primary transition-colors"
-                    >
-                      Rua Alipio Gomes de Azevedo, 413<br />
-                      Cruzeiro do Sul-PR
-                    </a>
-                  </div>
-                </div>
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Canais diretos de contato */}
+          <div className="lg:col-span-5 min-w-0 space-y-4">
+            <Button size="lg" asChild className="w-full">
+              <a
+                href={SITE_CONFIG.whatsappShortUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon className="w-5 h-5" />
+                Conversar no WhatsApp
+              </a>
+            </Button>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-foreground">Telefone</p>
-                    <a 
-                      href="https://wa.me/message/PMRDDJUDGBXTJ1"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground text-sm hover:text-primary transition-colors"
-                    >
-                      (44) 99837-0370
-                    </a>
-                  </div>
+            <div className="bg-card rounded-xl border border-border divide-y divide-border overflow-hidden">
+              <a
+                href={SITE_CONFIG.phoneHref}
+                className="flex items-start gap-3.5 p-4 hover:bg-secondary/60 transition-colors"
+              >
+                <Phone className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-foreground">Telefone</p>
+                  <p className="text-sm text-muted-foreground">{SITE_CONFIG.phoneDisplay}</p>
                 </div>
+              </a>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-foreground">E-mail</p>
-                    <a
-                      href="mailto:marciafestascruzeirodosul@hotmail.com"
-                      className="text-muted-foreground text-sm hover:text-primary transition-colors"
-                    >
-                      Marciafestascruzeirodosul@hotmail.com
-                    </a>
-                  </div>
+              <a
+                href={SITE_CONFIG.emailHref}
+                className="flex items-start gap-3.5 p-4 hover:bg-secondary/60 transition-colors"
+              >
+                <Mail className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-foreground">E-mail</p>
+                  <p className="text-sm text-muted-foreground break-all">{SITE_CONFIG.email}</p>
                 </div>
+              </a>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Clock className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-foreground">Horário de Atendimento</p>
-                    <p className="text-muted-foreground text-sm">
-                      Seg - Sex: 9h às 18h
-                    </p>
-                  </div>
+              <a
+                href={SITE_CONFIG.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-3.5 p-4 hover:bg-secondary/60 transition-colors"
+              >
+                <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium text-foreground inline-flex items-center gap-1.5">
+                    Endereço
+                    <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    {SITE_CONFIG.addressLine1}
+                    <br />
+                    {SITE_CONFIG.addressLine2}
+                  </p>
+                </div>
+              </a>
+
+              <div className="flex items-start gap-3.5 p-4">
+                <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-foreground">Horário de atendimento</p>
+                  <p className="text-sm text-muted-foreground">{SITE_CONFIG.hours}</p>
                 </div>
               </div>
             </div>
 
-            {/* Social Links */}
-            <div>
-              <p className="font-medium text-foreground mb-4">Siga-nos</p>
-              <div className="flex gap-3">
+            <div className="grid grid-cols-2 gap-3 pt-1">
+              <Button variant="outline" asChild className="w-full">
                 <a
-                  href="https://www.instagram.com/marcia.festas.decor/"
+                  href={SITE_CONFIG.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-card border border-border rounded-full flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors"
-                  aria-label="Instagram"
                 >
-                  <Instagram className="w-5 h-5" />
+                  <Instagram className="w-4 h-4 text-primary" aria-hidden="true" />
+                  Instagram
                 </a>
+              </Button>
+              <Button variant="outline" asChild className="w-full">
                 <a
-                  href="https://www.facebook.com/marciafestascruzeirodosul"
+                  href={SITE_CONFIG.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-card border border-border rounded-full flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors"
-                  aria-label="Facebook"
                 >
-                  <Facebook className="w-5 h-5" />
+                  <Facebook className="w-4 h-4 text-primary" aria-hidden="true" />
+                  Facebook
                 </a>
-                <a
-                  href="https://wa.me/message/PMRDDJUDGBXTJ1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 bg-card border border-border rounded-full flex items-center justify-center hover:bg-primary hover:border-primary transition-colors overflow-hidden"
-                  aria-label="WhatsApp"
-                >
-                  <Image 
-                    src="/images/whatsapp-icon.png" 
-                    alt="WhatsApp" 
-                    width={24} 
-                    height={24}
-                    className="w-6 h-6 invert"
-                  />
-                </a>
-              </div>
+              </Button>
             </div>
           </div>
 
-          {/* Contact Form */}
-          <div className="lg:col-span-3">
-            <form onSubmit={handleSubmit} className="bg-card rounded-2xl p-6 lg:p-8 border border-border">
-              <h3 className="text-xl font-semibold text-foreground mb-6">Solicite seu Orçamento</h3>
-              
-              <div className="grid sm:grid-cols-2 gap-4 mb-4">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                    Nome completo
+          {/* Formulário simples de orçamento */}
+          <div className="lg:col-span-7 min-w-0">
+            <form
+              ref={formRef}
+              onSubmit={handleWhatsAppSubmit}
+              aria-labelledby="form-orcamento-titulo"
+              className="bg-card rounded-xl p-6 sm:p-8 border border-border space-y-5"
+            >
+              <div>
+                <h3
+                  id="form-orcamento-titulo"
+                  className="font-serif text-xl sm:text-2xl font-semibold text-foreground"
+                >
+                  Envie os detalhes do seu evento
+                </h3>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Preencha abaixo e escolha enviar direto pelo WhatsApp ou por e-mail.
+                </p>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label htmlFor="name" className="block text-sm font-medium text-foreground">
+                    Nome completo <span aria-hidden="true" className="text-primary">*</span>
                   </label>
                   <Input
                     id="name"
+                    name="name"
                     type="text"
+                    autoComplete="name"
+                    enterKeyHint="next"
                     placeholder="Seu nome"
+                    className="h-11 text-base bg-background"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     required
                   />
                 </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                    E-mail
-                  </label>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="seu@email.com"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    required
-                  />
-                </div>
-              </div>
 
-              <div className="grid sm:grid-cols-2 gap-4 mb-4">
-                <div>
-                  <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
-                    Telefone
+                <div className="space-y-1.5">
+                  <label htmlFor="phone" className="block text-sm font-medium text-foreground">
+                    Telefone / WhatsApp <span aria-hidden="true" className="text-primary">*</span>
                   </label>
                   <Input
                     id="phone"
+                    name="phone"
                     type="tel"
-                    placeholder="(11) 99999-9999"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    enterKeyHint="next"
+                    placeholder="(44) 99999-9999"
+                    className="h-11 text-base bg-background"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     required
                   />
                 </div>
-                <div>
-                  <label htmlFor="eventType" className="block text-sm font-medium text-foreground mb-2">
-                    Tipo de Evento
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label htmlFor="email" className="block text-sm font-medium text-foreground">
+                    E-mail <span className="text-muted-foreground font-normal">(opcional)</span>
+                  </label>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    enterKeyHint="next"
+                    placeholder="seu@email.com"
+                    className="h-11 text-base bg-background"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="eventType" className="block text-sm font-medium text-foreground">
+                    Tipo de evento <span aria-hidden="true" className="text-primary">*</span>
                   </label>
                   <select
                     id="eventType"
-                    className="w-full h-10 px-3 rounded-md border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                    name="eventType"
+                    className="w-full h-11 px-3 rounded-md border border-input bg-background text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     value={formData.eventType}
                     onChange={(e) => setFormData({ ...formData, eventType: e.target.value })}
                     required
                   >
                     <option value="">Selecione...</option>
-                    <option value="infantil">Festa Infantil</option>
-                    <option value="aniversario">Aniversário</option>
-                    <option value="casamento">Casamento</option>
-                    <option value="formatura">Formatura</option>
-                    <option value="outro">Outro</option>
+                    {EVENT_TYPES.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
 
-              <div className="mb-6">
-                <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-                  Mensagem
+              <div className="space-y-1.5">
+                <label htmlFor="message" className="block text-sm font-medium text-foreground">
+                  Mensagem <span aria-hidden="true" className="text-primary">*</span>
                 </label>
                 <textarea
                   id="message"
+                  name="message"
                   rows={4}
-                  className="w-full px-3 py-2 rounded-md border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring resize-none"
-                  placeholder="Conte-nos mais sobre o seu evento..."
+                  className="w-full px-3 py-2.5 rounded-md border border-input bg-background text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring resize-y"
+                  placeholder="Conte a data prevista, o tema ou o que você imagina para a festa..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   required
@@ -250,14 +292,32 @@ export function ContactSection() {
               </div>
 
               {status && (
-                <p className={`mb-4 text-sm ${status.type === "success" ? "text-green-600" : "text-destructive"}`} role="status">
+                <p
+                  className={`text-sm font-medium ${
+                    status.type === "success" ? "text-emerald-700" : "text-destructive"
+                  }`}
+                  role="status"
+                >
                   {status.message}
                 </p>
               )}
-              <Button type="submit" size="lg" className="w-full" disabled={isSending}>
-                <Send className="w-4 h-4 mr-2" />
-                {isSending ? "Enviando..." : "Enviar Mensagem"}
-              </Button>
+
+              <div className="flex flex-col sm:flex-row gap-3 pt-1">
+                <Button type="submit" size="lg" className="w-full sm:w-auto sm:flex-1">
+                  <WhatsAppIcon className="w-4 h-4" />
+                  Enviar pelo WhatsApp
+                </Button>
+                <Button
+                  type="button"
+                  size="lg"
+                  variant="outline"
+                  onClick={handleEmailSubmit}
+                  className="sm:w-auto"
+                >
+                  <Mail className="w-4 h-4" aria-hidden="true" />
+                  Enviar por E-mail
+                </Button>
+              </div>
             </form>
           </div>
         </div>
